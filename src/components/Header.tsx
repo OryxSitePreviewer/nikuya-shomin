@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Utensils, Calendar, MapPin, Menu as MenuIcon, X, Flame, Clock, Globe } from 'lucide-react';
+import { Calendar, MapPin, Menu as MenuIcon, X, Clock } from 'lucide-react';
 import { RESTAURANT_INFO } from '../data/restaurantData';
-import { AmbientSoundToggle } from './AmbientSoundToggle';
 
 interface HeaderProps {
   onOpenBooking: () => void;
@@ -10,7 +9,6 @@ interface HeaderProps {
 export function Header({ onOpenBooking }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [lang, setLang] = useState<'EN' | 'JA'>('EN');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,27 +18,13 @@ export function Header({ onOpenBooking }: HeaderProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = lang === 'EN' ? [
+  const navLinks = [
     { name: 'Menu', href: '#menu' },
     { name: 'Buffet Tiers', href: '#packages' },
-    { name: 'Provenance', href: '#provenance' },
-    { name: 'Custom Combo', href: '#visualizer' },
-    { name: 'Gift Cards', href: '#gift-cards' },
     { name: 'Booth Experience', href: '#experience' },
     { name: 'Community', href: '#community' },
     { name: 'Reviews', href: '#reviews' },
     { name: 'Location', href: '#location' },
-    { name: 'FAQ', href: '#faq' },
-  ] : [
-    { name: 'メニュー', href: '#menu' },
-    { name: '食べ放題', href: '#packages' },
-    { name: 'ハラール', href: '#provenance' },
-    { name: 'コンボ', href: '#visualizer' },
-    { name: 'ギフト', href: '#gift-cards' },
-    { name: '個室体験', href: '#experience' },
-    { name: '写真', href: '#community' },
-    { name: 'レビュー', href: '#reviews' },
-    { name: 'アクセス', href: '#location' },
     { name: 'FAQ', href: '#faq' },
   ];
 
@@ -54,16 +38,11 @@ export function Header({ onOpenBooking }: HeaderProps) {
         <div className="max-w-7xl mx-auto w-full flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
           <div className="flex items-center gap-2 font-semibold">
             <span className="inline-block w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-            <span>
-              {lang === 'EN'
-                ? 'Grand Opening in Cyberjaya • Street Mall Cyberjaya'
-                : 'サイバージャヤにグランドオープン • ストリートモール・サイバージャヤ'}
-            </span>
+            <span>Grand Opening in Cyberjaya • Street Mall Cyberjaya</span>
           </div>
           <div className="flex items-center gap-4 text-zinc-200">
             <span className="flex items-center gap-1.5 font-medium">
-              <Clock className="w-3.5 h-3.5 text-red-500" />{' '}
-              {lang === 'EN' ? '11:30 AM – 11:00 PM Daily' : '毎日 11:30 ～ 23:00'}
+              <Clock className="w-3.5 h-3.5 text-red-500" /> 11:30 AM – 11:00 PM Daily
             </span>
             <span className="hidden md:flex items-center gap-1.5 font-medium">
               <MapPin className="w-3.5 h-3.5 text-red-500" /> Cyberjaya, MY
@@ -104,7 +83,7 @@ export function Header({ onOpenBooking }: HeaderProps) {
                 </span>
               </div>
               <span className="text-[10px] sm:text-[11px] tracking-wider text-zinc-400 font-medium whitespace-nowrap">
-                {lang === 'EN' ? 'STEAMBOAT & YAKINIKU GRILL • CYBERJAYA' : '火鍋＆焼肉食べ放題 • サイバージャヤ'}
+                STEAMBOAT & YAKINIKU GRILL • CYBERJAYA
               </span>
             </div>
           </a>
@@ -125,27 +104,12 @@ export function Header({ onOpenBooking }: HeaderProps) {
 
           {/* Action Button & Mobile Toggle */}
           <div className="flex items-center gap-3 shrink-0">
-            {/* Language Switcher Toggle */}
-            <button
-              onClick={() => setLang(lang === 'EN' ? 'JA' : 'EN')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-700/80 text-xs font-bold transition-all cursor-pointer shadow-sm shrink-0"
-              title={lang === 'EN' ? 'Switch language to Japanese (日本語)' : 'Switch language to English'}
-            >
-              <Globe className="w-3.5 h-3.5 text-red-500" />
-              <span className={lang === 'EN' ? 'text-white font-extrabold' : 'text-zinc-400 font-normal'}>EN</span>
-              <span className="text-zinc-600 font-light">/</span>
-              <span className={lang === 'JA' ? 'text-amber-400 font-extrabold' : 'text-zinc-400 font-normal'}>JA</span>
-            </button>
-
-            {/* Japanese Koto Ambient Music Toggle */}
-            <AmbientSoundToggle />
-
             <button
               onClick={onOpenBooking}
               className="hidden sm:flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-lg hover:shadow-red-600/30 hover:scale-[1.02] active:scale-[0.98] transition-all border border-red-500 cursor-pointer shrink-0 whitespace-nowrap"
             >
               <Calendar className="w-4 h-4 text-white" />
-              <span>{lang === 'EN' ? 'Book a Table' : '席を予約'}</span>
+              <span>Book a Table</span>
             </button>
 
             <button
@@ -182,7 +146,7 @@ export function Header({ onOpenBooking }: HeaderProps) {
               className="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-lg border border-red-500"
             >
               <Calendar className="w-4 h-4 text-white" />
-              <span>{lang === 'EN' ? 'Book a Table Now' : '今すぐテーブル予約'}</span>
+              <span>Book a Table Now</span>
             </button>
 
             <div className="pt-2 text-center text-xs text-zinc-400 font-medium">

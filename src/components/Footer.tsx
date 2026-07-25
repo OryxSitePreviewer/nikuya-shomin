@@ -105,8 +105,6 @@ export function Footer() {
             <ul className="space-y-2 text-xs text-zinc-300 font-medium">
               <li><a href="#menu" className="hover:text-red-500 transition-colors">Digital Menu</a></li>
               <li><a href="#packages" className="hover:text-red-500 transition-colors">AYCE Buffet Tiers</a></li>
-              <li><a href="#provenance" className="hover:text-red-500 transition-colors">Halal Ingredient Provenance</a></li>
-              <li><a href="#visualizer" className="hover:text-red-500 transition-colors">Table Customizer</a></li>
               <li><a href="#experience" className="hover:text-red-500 transition-colors">Japanese Booth Vibe</a></li>
               <li><a href="#reservation" className="hover:text-red-500 transition-colors">Book a Table</a></li>
               <li><a href="#location" className="hover:text-red-500 transition-colors">Location & Parking</a></li>

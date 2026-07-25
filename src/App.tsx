@@ -5,12 +5,9 @@ import { HalalNoticeBanner } from './components/HalalNoticeBanner';
 import { Hero } from './components/Hero';
 import { AycePackages } from './components/AycePackages';
 import { DigitalMenu } from './components/DigitalMenu';
-import { ProvenanceSection } from './components/ProvenanceSection';
-import { ComboVisualizer } from './components/ComboVisualizer';
 import { InteriorShowcase } from './components/InteriorShowcase';
 import { InstagramFeed } from './components/InstagramFeed';
 import { ReviewsCarousel } from './components/ReviewsCarousel';
-import { GiftCardSection } from './components/GiftCardSection';
 import { ReservationSection } from './components/ReservationSection';
 import { LocationSection } from './components/LocationSection';
 import { FaqSection } from './components/FaqSection';
@@ -72,16 +69,6 @@ export default function App() {
           <AycePackages onSelectTierForBooking={handleSelectTier} />
         </motion.div>
 
-        {/* Interactive Dual Broth & Yakiniku Combo Visualizer */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
-          <ComboVisualizer />
-        </motion.div>
-
         {/* Interactive Digital Menu */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -90,26 +77,6 @@ export default function App() {
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
           <DigitalMenu />
-        </motion.div>
-
-        {/* HALAL Ingredient Provenance & Origin Analytics */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
-          <ProvenanceSection />
-        </motion.div>
-
-        {/* Digital Gift Card & Voucher Generator */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
-          <GiftCardSection />
         </motion.div>
 
         {/* Interior Japanese Booth Showcase */}

@@ -12,7 +12,7 @@ export function ParallaxBackground() {
       <motion.div
         className="absolute -top-[15%] -bottom-[25%] -left-[5%] -right-[5%] bg-cover bg-center bg-no-repeat opacity-[0.35] will-change-transform"
         style={{
-          backgroundImage: "url('/japanese-painting-background.jfif')",
+          backgroundImage: "url('/japanese-painting-background.jpg')",
           y,
           scale,
         }}
