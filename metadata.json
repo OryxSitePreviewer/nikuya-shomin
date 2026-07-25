@@ -1,0 +1,6 @@
+{
+  "name": "Nikuya Shomin Steamboat & Grill",
+  "description": "Japanese all-you-can-eat steamboat and yakiniku grill restaurant at Shaftsbury Square, Cyberjaya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
